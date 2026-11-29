@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BOOKS } from '../data/books.js';
+import { JOURNAL_ARTICLES } from '../data/journalArticles.js';
 
 const AREAS = [
   ['🌱', 'green', 'Sustainable Agriculture', 'Developing eco-friendly farming practices that improve yields while preserving soil health and biodiversity.'],
@@ -45,7 +46,10 @@ export default function Publications() {
             <h2 id="journal-title">Journal of Bio Agro Chemical Research</h2>
             <p>Online · Monthly · Multidisciplinary subjects · Starting 2026</p>
           </div>
-          <Link to="/journal/editorial-board" className="journal-board-link">Editorial Board <span aria-hidden="true">→</span></Link>
+          <div className="journal-feature-links">
+            <Link to="/journal/articles" className="journal-board-link">Journal Articles <span aria-hidden="true">→</span></Link>
+            <Link to="/journal/editorial-board" className="journal-board-link">Editorial Board <span aria-hidden="true">→</span></Link>
+          </div>
         </div>
       </section>
 
@@ -77,6 +81,18 @@ export default function Publications() {
             ))}
           </div>
           <div className="pub-items">
+            {show('journal') &&
+              JOURNAL_ARTICLES.map((a) => (
+                <div className="pub-item" key={a.slug}>
+                  <div className="pub-item-meta"><span className="pub-type journal">Journal Article</span></div>
+                  <h4>{a.title}</h4>
+                  <div className="pub-authors">{a.authors}</div>
+                  <div className="pub-journal">Journal of Bio Agro Chemical Research</div>
+                  <div style={{ marginTop: '.75rem' }}>
+                    <a href={a.pdf} target="_blank" rel="noopener noreferrer" style={PDF_LINK}>📄 Read PDF</a>
+                  </div>
+                </div>
+              ))}
             {show('book') &&
               BOOKS.map((b) => (
                 <div className="pub-item" key={b.slug}>

@@ -14,6 +14,7 @@ import Books from './pages/Books.jsx';
 import BookPage from './pages/BookPage.jsx';
 import ChapterReader from './pages/ChapterReader.jsx';
 import EditorialBoard from './pages/EditorialBoard.jsx';
+import JournalArticles from './pages/JournalArticles.jsx';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -44,6 +45,7 @@ export default function App() {
         <Route path="/documents" element={<Documents />} />
         <Route path="/publications" element={<Publications />} />
         <Route path="/journal/editorial-board" element={<EditorialBoard />} />
+        <Route path="/journal/articles" element={<JournalArticles />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/books" element={<Books />} />
         <Route path="/books/:slug" element={<BookPage />} />
